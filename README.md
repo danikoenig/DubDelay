@@ -12,6 +12,8 @@ Delay (3/16, Ping Pong, Repitch, Feedback 80 %) > Saturator (Analog Clip, Drive 
 - Feedback bis 200 %, Modulation der Delay-Zeit, Filter im Delay, Mix, Output
 - Dani-Koenig-Design mit vier Themes (Klick auf die Kopfzeile)
 
+**Manual (PDF):** [English](https://github.com/danikoenig/DubDelay/releases/latest/download/DubDelay-Manual-EN.pdf) | [Deutsch](https://github.com/danikoenig/DubDelay/releases/latest/download/DubDelay-Manual-DE.pdf)
+
 Installation: siehe INSTALL.txt. Build: GitHub Actions (siehe .github/workflows/build.yml).
 
 Test des DSP-Kerns: `g++ -std=c++17 -O2 -o enginetest tests/EngineTest.cpp Source/Engine.cpp && ./enginetest`
