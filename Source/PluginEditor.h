@@ -29,7 +29,7 @@ private:
     void applyTheme (int index);
     void showThemeMenu();
 
-    static constexpr float designW = 440.0f, designH = 596.0f;
+    static constexpr float designW = 960.0f, designH = 540.0f;
     float frameWidth() const noexcept { return 4.0f * scale; }
 
     DubProcessor& processor;

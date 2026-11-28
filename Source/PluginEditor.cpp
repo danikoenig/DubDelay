@@ -67,7 +67,7 @@ DubEditor::DubEditor (DubProcessor& p) : AudioProcessorEditor (&p), processor (p
 
     setResizable (true, true);
     getConstrainer()->setFixedAspectRatio ((double) designW / (double) designH);
-    setResizeLimits (330, (int) (330.0f * designH / designW), 880, (int) (880.0f * designH / designW));
+    setResizeLimits (480, (int) (480.0f * designH / designW), 1920, (int) (1920.0f * designH / designW));
     setSize ((int) designW, (int) designH);
 
     startTimerHz (30);
@@ -206,37 +206,32 @@ void DubEditor::resized()
 {
     scale = (float) getWidth() / designW;
 
-    // Tasten
-    syncBtn.setBounds   (R (16, 84, 96, 44));
-    ppBtn.setBounds     (R (120, 84, 96, 44));
-    dualBtn.setBounds   (R (224, 84, 96, 44));
-    travelBtn.setBounds (R (328, 84, 96, 44));
+    // Tasten: links die vier Schalter, rechts Saturation und Tap
+    syncBtn.setBounds   (R (16, 88, 140, 48));
+    ppBtn.setBounds     (R (164, 88, 140, 48));
+    dualBtn.setBounds   (R (312, 88, 140, 48));
+    travelBtn.setBounds (R (460, 88, 140, 48));
+    satBtn.setBounds    (R (666, 88, 198, 48));
+    tapBtn.setBounds    (R (872, 88, 72, 48));
 
-    // Grosse Regler: 3 Spalten x 2 Reihen
+    // Grosse Regler: 6 Spalten in einer Reihe
     Slider* big[6] = { &timeKnob, &feedbackKnob, &driveKnob, &filterKnob, &lfoAmtKnob, &lfoRateKnob };
     for (int i = 0; i < 6; ++i)
     {
-        const float x = 16.0f + (float) (i % 3) * 136.0f, y = 138.0f + (float) (i / 3) * 134.0f;
-        big[i]->setBounds (R (x, y, 136, 134));
-        big[i]->setTextBoxStyle (Slider::TextBoxBelow, false, roundToInt (96 * scale), roundToInt (22 * scale));
+        big[i]->setBounds (R (16.0f + (float) i * 155.0f, 146, 153, 206));
+        big[i]->setTextBoxStyle (Slider::TextBoxBelow, false, roundToInt (110 * scale), roundToInt (22 * scale));
     }
 
-    // Kleine Regler: 6 Spalten
-    Slider* sm[6] = { &modRateKnob, &modDepthKnob, &delFreqKnob, &delWidthKnob, &mixKnob, &outKnob };
-    for (int i = 0; i < 6; ++i)
+    // Kleine Regler: in einer Reihe, gleichmaessig verteilt (TIME R nur im Dual-Modus)
+    const bool dual = processor.apvts.getRawParameterValue (ParamID::dual)->load() > 0.5f;
+    std::vector<Slider*> sm { &modRateKnob, &modDepthKnob, &delFreqKnob, &delWidthKnob };
+    if (dual) sm.push_back (&timeRKnob);
+    for (auto* k : { &bpmKnob, &satOutKnob, &mixKnob, &outKnob }) sm.push_back (k);
+    const float pitch = (designW - 32.0f) / (float) sm.size();
+    for (size_t i = 0; i < sm.size(); ++i)
     {
-        sm[i]->setBounds (R (16.0f + (float) i * 68.0f, 416, 68, 80));
-        sm[i]->setTextBoxStyle (Slider::TextBoxBelow, false, roundToInt (64 * scale), roundToInt (16 * scale));
-    }
-
-    // Unterste Reihe
-    satBtn.setBounds (R (16, 518, 132, 44));
-    tapBtn.setBounds (R (156, 518, 64, 44));
-    Slider* low[3] = { &timeRKnob, &bpmKnob, &satOutKnob };
-    for (int i = 0; i < 3; ++i)
-    {
-        low[i]->setBounds (R (228.0f + (float) i * 68.0f, 502, 68, 80));
-        low[i]->setTextBoxStyle (Slider::TextBoxBelow, false, roundToInt (64 * scale), roundToInt (16 * scale));
+        sm[i]->setBounds (R (16.0f + (float) i * pitch + (pitch - 100.0f) * 0.5f, 376, 100, 124));
+        sm[i]->setTextBoxStyle (Slider::TextBoxBelow, false, roundToInt (80 * scale), roundToInt (16 * scale));
     }
 }
 
@@ -271,7 +266,7 @@ void DubEditor::timerCallback()
         k->repaint();
     }
     timeKnob.getProperties().set ("label", dual ? "TIME L" : "TIME");
-    timeRKnob.setVisible (dual);
+    if (dual != timeRKnob.isVisible()) { timeRKnob.setVisible (dual); resized(); }
     bpmKnob.setEnabled (mode == 1);
 
     auto setBtn = [&] (TextButton& b, const String& state, bool active)
@@ -349,10 +344,9 @@ void DubEditor::paint (Graphics& g)
         g.fillPath (ring);
     }
 
-    // Trennlinien: unter den Tasten ist keine, zwischen grossen und kleinen Reglern, vor der letzten Reihe
+    // Trennlinie zwischen grossen und kleinen Reglern
     g.setColour (cardBorder);
-    g.drawHorizontalLine (roundToInt (408.0f * scale), 16.0f * scale, (designW - 16.0f) * scale);
-    g.drawHorizontalLine (roundToInt (500.0f * scale), 16.0f * scale, (designW - 16.0f) * scale);
+    g.drawHorizontalLine (roundToInt (364.0f * scale), 16.0f * scale, (designW - 16.0f) * scale);
 }
 
 void DubEditor::paintOverChildren (Graphics& g)

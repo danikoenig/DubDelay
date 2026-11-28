@@ -1,5 +1,9 @@
 Reggae-dub delay for macOS (Apple Silicon), VST3, Audio Unit and CLAP. By Dani Koenig.
 
+### v1.1.0
+- **New 16:9 window**: the controls are spread across the width in one row of six big knobs and one row of small ones, like the other plugins. The window is resizable and keeps its proportions
+- TIME R appears in the small row only in Dual mode, the other knobs share the space
+
 ### v1.0.1
 - **Filter LFO like the rack:** the band pass now sweeps as wide as in the Ableton rack (at the default Amount 16.5 about 280 to 1800 Hz, slowly down and up at 0.06 Hz). The LFO runs freely and is not retriggered by the notes
 - **Level:** the saturator output matches the rack (the echoes were about 7.6 dB too quiet). The other saturation types are levelled to the same loudness
