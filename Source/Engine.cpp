@@ -4,6 +4,11 @@ namespace
 {
     constexpr double pi = 3.14159265358979323846;
     constexpr int subBlock = 32;
+    constexpr double lfoOctPerFull = 8.2;   // Oktaven Hub bei Amount 100 %
+    constexpr float  satMakeupDb = 7.6f;    // am Ableton-Rack gemessen: Analog Clip des Saturators klingt um diesen Betrag lauter
+    // Pegelangleichung der anderen Saturation-Typen an Analog Clip (bei Drive 15 dB, gleiche Lautheit)
+    constexpr float  satTrimDb[5] = { 0.0f, 3.4f, 4.6f, 4.4f, 1.7f };
+    constexpr double lfoBias = 0.2;         // Versatz nach unten (der LFO schwingt staerker nach unten als nach oben)
 
     inline int nextPow2 (int v) { int n = 1; while (n < v) n <<= 1; return n; }
     inline float softLimitFb (float x)   // Sicherung im Feedback (bei 200 % wird es sonst unendlich laut)
@@ -171,6 +176,7 @@ void DubEngine::process (float* L, float* R, int numSamples, const DubParams& p)
     }
     if (p.pingPong != prevPingPong) { head[1].cur = tgtR; prevPingPong = p.pingPong; }
 
+    const float satGain = DubDSP::toLin (satMakeupDb + satTrimDb[std::min (std::max (p.satType, 0), 4)]);
     const float kSm = 1.0f - std::exp (-(float) subBlock / (dFs * 0.02f));
     const float relK = 1.0f - std::exp (-1.0f / (dFs * 0.3f));
     float blockPeak = 0.0f;
@@ -196,10 +202,12 @@ void DubEngine::process (float* L, float* R, int numSamples, const DubParams& p)
             const double lp = std::min (std::max ((double) sDelF * half, 60.0), 0.45 * fs);
             for (int c = 0; c < 2; ++c) { dHp[c].highpass (fs, hp, 0.7071); dLp[c].lowpass (fs, lp, 0.7071); }
         }
-        // Auto Filter: Bandpass mit sinusfoermigem LFO (Amount 100 % = +/- 3 Oktaven)
+        // Auto Filter: Bandpass mit sinusfoermigem LFO. Hub und Form sind am Ableton-Rack gemessen:
+        // bei Amount 16.5 laeuft die Mittenfrequenz (863 Hz) etwa von 280 bis 1800 Hz, der Hub nach unten ist groesser
+        // als nach oben. Der LFO laeuft frei (die Phase wird nicht neu gestartet).
         {
             lfoPhase += (double) p.lfoRate * n / fs; lfoPhase -= std::floor (lfoPhase);
-            const double oct = (double) p.lfoAmount * 0.01 * 3.0 * std::sin (2.0 * pi * lfoPhase);
+            const double oct = (double) p.lfoAmount * 0.01 * lfoOctPerFull * (std::sin (2.0 * pi * lfoPhase) - lfoBias);
             const double f = std::min (std::max ((double) sAfF * std::pow (2.0, oct), 20.0), 0.45 * fs);
             for (int c = 0; c < 2; ++c) af[c].bandpass (fs, f, std::max (0.1, (double) p.afQ));
         }
@@ -239,7 +247,7 @@ void DubEngine::process (float* L, float* R, int numSamples, const DubParams& p)
             float w[2] = { dl, dr };
             for (int c = 0; c < 2; ++c)
             {
-                float x = saturate (w[c] * sDrive, p.satType, c) * sSatOut;
+                float x = saturate (w[c] * sDrive, p.satType, c) * sSatOut * satGain;
                 x = af[c].process (x);
                 for (auto& b : low[c]) x = b.process (x);
                 w[c] = x;
