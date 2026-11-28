@@ -1,5 +1,8 @@
 Reggae-dub delay for macOS (Apple Silicon), VST3, Audio Unit and CLAP. By Dani Koenig.
 
+### v1.1.1
+- Manuals (EN and DE) show the new 16:9 window
+
 ### v1.1.0
 - **New 16:9 window**: the controls are spread across the width in one row of six big knobs and one row of small ones, like the other plugins. The window is resizable and keeps its proportions
 - TIME R appears in the small row only in Dual mode, the other knobs share the space
