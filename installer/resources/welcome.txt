@@ -1,0 +1,13 @@
+Dub Delay - free reggae-dub delay
+by Dani Koenig
+
+This installs Dub Delay as:
+- VST3:       /Library/Audio/Plug-Ins/VST3   (Bitwig, Ableton Live, Cubase, Reaper ...)
+- Audio Unit: /Library/Audio/Plug-Ins/Components   (Logic Pro, GarageBand)
+- CLAP:       /Library/Audio/Plug-Ins/CLAP   (Bitwig, Reaper ...)
+
+Requirements: Apple Silicon Mac (M1 or newer), macOS 11 or newer.
+
+---
+
+Installiert Dub Delay als VST3 und als Audio Unit (für Logic Pro und GarageBand).
