@@ -10,7 +10,7 @@ CONTENT = {
 "title": "DUB DELAY", "file": "DubDelay", "repo": "DubDelay",
 "accent": "#b8e04a", "accent2": "#4d8dff",
 "en": {
- "subtitle": "Reggae-dub delay",
+ "subtitle": "Dub delay",
  "kind": "Audio effect for macOS (Apple Silicon)  \xb7  VST3, Audio Unit, CLAP and Standalone",
  "by": "by Dani Koenig",
  "intro": ("Dub Delay is my Ableton rack \xabDKO Dub Delay II\xbb as one plugin, so I do not have to rebuild the chain every time. "
@@ -86,7 +86,7 @@ CONTENT = {
  "install": install_text("en", "DubDelay", "DubDelay", "Dub Delay"),
 },
 "de": {
- "subtitle": "Reggae-Dub-Delay",
+ "subtitle": "Dub-Delay",
  "kind": "Audio-Effekt f\xfcr macOS (Apple Silicon)  \xb7  VST3, Audio Unit, CLAP und Standalone",
  "by": "von Dani Koenig",
  "intro": ("Dub Delay ist mein Ableton-Rack \xabDKO Dub Delay II\xbb als ein Plugin, damit ich die Kette nicht jedes Mal neu zusammenbauen muss. "

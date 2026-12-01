@@ -1,4 +1,4 @@
-Reggae-dub delay for macOS (Apple Silicon), VST3, Audio Unit and CLAP. By Dani Koenig.
+Dub delay for macOS (Apple Silicon), VST3, Audio Unit and CLAP. By Dani Koenig.
 
 ### v1.1.1
 - Manuals (EN and DE) show the new 16:9 window

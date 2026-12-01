@@ -116,7 +116,7 @@ Components), otherwise the plugin may show up twice.
 
 
 HOW TO USE (SHORT)
-Init = the reggae-dub chain: Delay (3/16, ping pong, repitch) > Saturator > Auto Filter (band pass with slow LFO) > Low Cut 100 Hz > Limiter.
+Init = the dub chain: Delay (3/16, ping pong, repitch) > Saturator > Auto Filter (band pass with slow LFO) > Low Cut 100 Hz > Limiter.
 - TIME: delay time. In HOST and BPM mode it is a note value (1/16 ... 1/1), in MS mode milliseconds.
 - FEEDBACK: 0-200 %. Above 100 % the echoes build up (the limiter at the end keeps the level at 0 dBFS).
 - DRIVE: how hard the saturator is pushed.
@@ -284,7 +284,7 @@ Plug-Ins/Components), sonst erscheint das Plugin eventuell doppelt.
 
 
 KURZ ZUR BEDIENUNG
-Init = die Reggae-Dub-Kette: Delay (3/16, Ping Pong, Repitch) > Saturator > Auto Filter (Bandpass mit langsamem LFO) > Low Cut 100 Hz > Limiter.
+Init = die Dub-Kette: Delay (3/16, Ping Pong, Repitch) > Saturator > Auto Filter (Bandpass mit langsamem LFO) > Low Cut 100 Hz > Limiter.
 - TIME: Delay-Zeit. Bei HOST und BPM ein Notenwert (1/16 ... 1/1), bei MS in Millisekunden.
 - FEEDBACK: 0-200 %. Ueber 100 % bauen sich die Echos auf (der Limiter am Ende haelt den Pegel bei 0 dBFS).
 - DRIVE: wie hart der Saturator angefahren wird.

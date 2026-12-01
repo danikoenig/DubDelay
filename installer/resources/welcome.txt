@@ -1,4 +1,4 @@
-Dub Delay - free reggae-dub delay
+Dub Delay - free dub delay
 by Dani Koenig
 
 This installs Dub Delay as:

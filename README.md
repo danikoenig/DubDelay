@@ -1,6 +1,6 @@
 # Dub Delay
 
-Reggae-Dub-Delay als Plugin (macOS Apple Silicon, VST3, Audio Unit, CLAP). Von Dani Koenig.
+Dub-Delay als Plugin (macOS Apple Silicon, VST3, Audio Unit, CLAP). Von Dani Koenig.
 
 Die Standardwerte (Init) sind die Kette aus dem Ableton-Rack «DKO Dub Delay II»:
 Delay (3/16, Ping Pong, Repitch, Feedback 80 %) > Saturator (Analog Clip, Drive 15 dB) > Auto Filter (Bandpass 863 Hz, LFO 0.06 Hz) > Low Cut 100 Hz (48 dB/Okt) > Limiter.
