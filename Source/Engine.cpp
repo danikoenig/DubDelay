@@ -218,7 +218,9 @@ void DubEngine::process (float* L, float* R, int numSamples, const DubParams& p)
         for (int i = 0; i < n; ++i)
         {
             const int idx = s0 + i;
-            const float inL = L[idx], inR = R[idx];
+            float inL = L[idx], inR = R[idx];
+            if (! std::isfinite (inL)) inL = 0.0f;   // NaN/Inf wuerde Delay-Linie und Filter dauerhaft vergiften
+            if (! std::isfinite (inR)) inR = 0.0f;
 
             // LFO auf die Delay-Zeit (Dreieck)
             modPhase += modInc; modPhase -= std::floor (modPhase);

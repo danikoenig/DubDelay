@@ -1,5 +1,8 @@
 Dub delay for macOS (Apple Silicon), VST3, Audio Unit and CLAP. By Dani Koenig.
 
+### v1.1.2
+- **Fix:** NaN or Inf at the input no longer poisons the plug-in permanently (it was silent until a restart or Erase). Such samples are now treated as silence
+
 ### v1.1.1
 - Manuals (EN and DE) show the new 16:9 window
 
